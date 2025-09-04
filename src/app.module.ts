@@ -2,10 +2,11 @@ import { ConfigService } from '@nestjs/config';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
-
 import appConfig from './config/app.config';
 import dbConfig from './config/database.config';
 import { validationSchema } from './config/validation';
+import { UserModule } from './modules/user/user.module'; 
+import { ServiceModule } from './service/service.module';  
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { validationSchema } from './config/validation';
       isGlobal: true,
       load: [appConfig, dbConfig],
       validationSchema,
+      
     }),
 
     MongooseModule.forRootAsync({
@@ -31,7 +33,8 @@ import { validationSchema } from './config/validation';
       },
     }),
 
-    // feature modules go here
+    UserModule, 
+    ServiceModule, 
   ],
 })
 export class AppModule {}
